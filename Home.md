@@ -24,7 +24,7 @@ when receiving indicator signals from 3rd party services
 ```bash
 gcloud run deploy [SERVICE_NAME] --image=[IMAGE_NAME]:[TAG] \
           --concurrency=1 --max-instances=1 --timeout=60 --region=us-central1 --memory=128Mi --port=8080 \
-          --set-env-vars=GUARD=[GUARD],EXCHANGE=[EXCHANGE] \
+          --set-env-vars=GUARD=[GUARD],EXCHANGE=[EXCHANGE],CONFIGFILE=[CONFIGFILE] \
           --allow-unauthenticated
           --platform=managed
 ```
@@ -35,7 +35,7 @@ when receiving commands from Cloud Scheduler
 # don't forget to configure IAM for the scheduler so that it can invoke the service
 gcloud run deploy [SERVICE_NAME] --image=[IMAGE_NAME]:[TAG] \
           --concurrency=1 --max-instances=1 --timeout=60 --region=us-central1 --memory=128Mi --port=8080 \
-          --set-env-vars=GUARD=[GUARD],EXCHANGE=[EXCHANGE] \
+          --set-env-vars=GUARD=[GUARD],EXCHANGE=[EXCHANGE],CONFIGFILE=[CONFIGFILE] \
           --no-allow-unauthenticated
           --platform=managed
 ```
